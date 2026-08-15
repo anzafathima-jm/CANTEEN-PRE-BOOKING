@@ -1,0 +1,14 @@
+{
+  "name": "canteen-pre-booking",
+  "version": "1.0.0",
+  "description": "College canteen pre-booking system - Node.js (zero dependencies) + SQLite",
+  "main": "server/server.js",
+  "scripts": {
+    "seed": "node server/seed.js",
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

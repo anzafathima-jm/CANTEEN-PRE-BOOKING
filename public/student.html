@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Canteen – Student</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__brand"><span class="dot"></span> Canteen</div>
+  <div class="topbar__actions">
+    <span class="muted" id="greeting" style="font-size:0.88rem;"></span>
+    <button class="btn btn--ghost btn--sm" id="logoutBtn">Log out</button>
+  </div>
+</header>
+
+<div class="page">
+  <div class="tabbar">
+    <button data-tab="menu" class="active">Today's Menu</button>
+    <button data-tab="track">Track Order</button>
+    <button data-tab="history">History</button>
+    <button data-tab="profile">Profile</button>
+  </div>
+
+  <!-- MENU TAB -->
+  <section id="tab-menu">
+    <div id="menuContent"></div>
+  </section>
+
+  <!-- CART (overlay-ish panel, its own tab reached via FAB) -->
+  <section id="tab-cart" class="hidden">
+    <div class="section-title"><h2>Your cart</h2><button class="btn btn--ghost btn--sm" data-tab="menu">← Back to menu</button></div>
+    <div id="cartContent"></div>
+  </section>
+
+  <!-- TRACK TAB -->
+  <section id="tab-track" class="hidden">
+    <h2 style="margin-bottom:1rem;">Current order</h2>
+    <div id="trackContent"></div>
+  </section>
+
+  <!-- HISTORY TAB -->
+  <section id="tab-history" class="hidden">
+    <h2 style="margin-bottom:1rem;">Order history</h2>
+    <div id="historyContent"></div>
+  </section>
+
+  <!-- PROFILE TAB -->
+  <section id="tab-profile" class="hidden">
+    <h2 style="margin-bottom:1rem;">Profile</h2>
+    <div class="card" id="profileContent" style="max-width:420px;"></div>
+  </section>
+</div>
+
+<div class="cart-fab hidden" id="cartFab" data-tab="cart">
+  <span id="cartFabText">0 items</span>
+  <span id="cartFabTotal">₹0</span>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/student.js"></script>
+</body>
+</html>

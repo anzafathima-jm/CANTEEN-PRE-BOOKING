@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Log in – Canteen Pre-Booking</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="/" class="topbar__brand"><span class="dot"></span> Canteen</a>
+</header>
+
+<div class="page page--narrow">
+  <div class="card auth-card">
+    <h2 style="margin-bottom:1.4rem;">Welcome back</h2>
+    <div class="form-error" id="formError"></div>
+    <form id="loginForm">
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" required placeholder="you@college.edu">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" required placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn btn--primary btn--block" id="submitBtn">Log in</button>
+    </form>
+    <p class="muted" style="text-align:center; margin-top:1.2rem; font-size:0.88rem;">
+      New here? <a href="/signup.html" style="color:var(--amber-dark); font-weight:600;">Create an account</a>
+    </p>
+    <p class="muted" style="text-align:center; margin-top:0.6rem; font-size:0.78rem;">
+      Demo: student@canteen.edu / student123 &middot; staff@canteen.edu / staff123 &middot; admin@canteen.edu / admin123
+    </p>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const errEl = document.getElementById('formError');
+  const btn = document.getElementById('submitBtn');
+  errEl.textContent = '';
+  btn.disabled = true; btn.textContent = 'Logging in…';
+  try {
+    const data = await Api.post('/api/auth/login', { email, password });
+    Api.setToken(data.token);
+    Api.setUser(data.user);
+    const dest = data.user.role === 'student' ? '/student.html' : data.user.role === 'staff' ? '/staff.html' : '/admin.html';
+    window.location.href = dest;
+  } catch (err) {
+    errEl.textContent = err.message;
+    btn.disabled = false; btn.textContent = 'Log in';
+  }
+});
+</script>
+</body>
+</html>

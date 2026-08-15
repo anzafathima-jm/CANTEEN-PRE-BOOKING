@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Canteen – Staff Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__brand"><span class="dot"></span> Canteen · Staff</div>
+  <div class="topbar__actions">
+    <span class="muted" id="greeting" style="font-size:0.88rem;"></span>
+    <button class="btn btn--ghost btn--sm" id="logoutBtn">Log out</button>
+  </div>
+</header>
+
+<div class="page" style="max-width: 1200px;">
+  <div class="tabbar">
+    <button data-tab="orders" class="active">Orders</button>
+    <button data-tab="menu">Menu management</button>
+  </div>
+
+  <section id="tab-orders">
+    <div class="staff-columns" id="ordersBoard"></div>
+  </section>
+
+  <section id="tab-menu" class="hidden">
+    <div class="section-title">
+      <h2>Menu management</h2>
+      <button class="btn btn--primary btn--sm" id="addItemBtn">+ Add item</button>
+    </div>
+    <div id="menuManageContent"></div>
+  </section>
+</div>
+
+<!-- Add/edit item modal (simple inline form panel) -->
+<div id="itemFormOverlay" class="hidden" style="position:fixed; inset:0; background:rgba(43,38,32,0.35); display:flex; align-items:center; justify-content:center; z-index:40; padding:1rem;">
+  <div class="card" style="max-width:420px; width:100%;">
+    <h3 id="itemFormTitle" style="margin-bottom:1rem;">Add menu item</h3>
+    <div class="form-error" id="itemFormError"></div>
+    <div class="field"><label>Name</label><input id="itemName"></div>
+    <div class="field"><label>Description</label><input id="itemDesc"></div>
+    <div class="field"><label>Category</label><input id="itemCategory" placeholder="e.g. Lunch, Snacks, Beverages"></div>
+    <div class="field"><label>Price (₹)</label><input id="itemPrice" type="number" min="0" step="0.5"></div>
+    <div class="field"><label>Stock (leave empty for unlimited)</label><input id="itemStock" type="number" min="0"></div>
+    <div style="display:flex; gap:0.6rem; margin-top:0.5rem;">
+      <button class="btn btn--ghost btn--block" id="itemFormCancel">Cancel</button>
+      <button class="btn btn--primary btn--block" id="itemFormSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/staff.js"></script>
+</body>
+</html>
